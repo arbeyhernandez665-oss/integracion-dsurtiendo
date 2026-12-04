@@ -1,0 +1,343 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Integración Dsurtiendo 2026</title>
+<meta name="description" content="Integración de fin de año Dsurtiendo · Sábado 5 de diciembre · 4:00 p. m. Confirma tu asistencia.">
+<meta property="og:title" content="¡Integración de fin de año Dsurtiendo! 🎉">
+<meta property="og:description" content="Sábado 5 de diciembre · 4:00 p. m. Confirma tu asistencia.">
+<meta property="og:image" content="assets/foto2.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Poppins:wght@300;400;500;600&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+:root{
+  --blue:#1466b8; --blue-d:#0d3d7a; --navy:#0a2550; --yellow:#ffc928; --red:#e3171e;
+  --bg:#f3f7fc; --ink:#14284a; --muted:#5a6c88; --white:#fff;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:Poppins,system-ui,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;overflow-x:hidden}
+body.locked{overflow:hidden}
+img{max-width:100%;display:block}
+.display{font-family:"Baloo 2",sans-serif;font-weight:800;line-height:1.05}
+.script{font-family:Pacifico,cursive;font-weight:400}
+
+/* Intro */
+#intro{position:fixed;inset:0;z-index:50;display:grid;place-items:center;text-align:center;padding:16px;
+  background:radial-gradient(circle at 50% 35%,#fff 0,#e3eefb 50%,#b9d3f1 120%);transition:opacity .9s,visibility .9s}
+#intro.hide{opacity:0;visibility:hidden}
+#intro img{width:min(320px,80vw);margin:0 auto 18px;filter:drop-shadow(0 6px 14px rgba(13,61,122,.2))}
+#intro p{font-weight:500;color:var(--muted);letter-spacing:.2em;text-transform:uppercase;font-size:12px;margin-bottom:24px}
+.gift{font-size:64px;animation:wiggle 1.8s ease-in-out infinite;margin-bottom:6px}
+@keyframes wiggle{0%,100%{transform:rotate(0)}25%{transform:rotate(-8deg)}75%{transform:rotate(8deg)}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;border:0;cursor:pointer;text-decoration:none;
+  font:600 15px Poppins,sans-serif;padding:14px 28px;border-radius:999px;background:var(--blue);color:#fff;
+  box-shadow:0 8px 20px rgba(20,102,184,.35);transition:transform .2s,background .2s}
+.btn:hover{transform:translateY(-2px);background:var(--blue-d)}
+.btn.yellow{background:var(--yellow);color:var(--navy);box-shadow:0 8px 20px rgba(255,201,40,.4)}
+.btn.red{background:var(--red);box-shadow:0 8px 20px rgba(227,23,30,.35)}
+
+#musicBtn{position:fixed;right:16px;bottom:16px;z-index:40;width:54px;height:54px;border-radius:50%;border:3px solid #fff;cursor:pointer;
+  background:var(--red);color:#fff;font-size:22px;box-shadow:0 6px 18px rgba(0,0,0,.25)}
+#musicBtn.playing{animation:pop 1s ease-in-out infinite}
+@keyframes pop{50%{transform:scale(1.08)}}
+
+/* Hero */
+.hero{position:relative;min-height:100svh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;
+  padding:80px 16px 70px;color:#fff;background:linear-gradient(160deg,var(--blue) 0%,var(--blue-d) 60%,var(--navy) 100%);overflow:hidden}
+.hero::after{content:"";position:absolute;inset:auto 0 0 0;height:70px;background:var(--bg);clip-path:ellipse(70% 100% at 50% 100%)}
+.logo-card{background:#fff;border-radius:22px;padding:14px 22px;box-shadow:0 14px 30px rgba(0,0,0,.25);margin-bottom:26px}
+.logo-card img{width:min(300px,72vw)}
+.hero .tag{display:inline-block;background:var(--yellow);color:var(--navy);font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:6px 16px;border-radius:999px}
+.hero h1{font-size:clamp(46px,13vw,92px);margin:14px 0 4px;text-shadow:0 6px 20px rgba(0,0,0,.25)}
+.hero h1 span{color:var(--yellow)}
+.hero .for{margin-top:12px;font-weight:600;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#dbe8fa}
+.hero .year{font-family:Pacifico,cursive;font-size:clamp(34px,9vw,56px);color:#fff}
+.hero .when{margin-top:18px;font-size:18px;font-weight:500}
+.lights{position:absolute;top:0;left:0;right:0;height:40px;display:flex;justify-content:space-around}
+.lights i{width:14px;height:20px;border-radius:50%;margin-top:14px;animation:blink 1.4s infinite alternate}
+.lights i:nth-child(3n){background:var(--yellow);box-shadow:0 0 14px var(--yellow)}
+.lights i:nth-child(3n+1){background:var(--red);box-shadow:0 0 14px var(--red);animation-delay:.4s}
+.lights i:nth-child(3n+2){background:#7fd0ff;box-shadow:0 0 14px #7fd0ff;animation-delay:.8s}
+@keyframes blink{to{opacity:.35}}
+
+section{padding:76px 16px;text-align:center}
+.wrap{max-width:760px;margin:0 auto}
+.kicker{color:var(--red);font-weight:600;letter-spacing:.2em;text-transform:uppercase;font-size:12px}
+.title{font-size:clamp(36px,9vw,54px);color:var(--blue-d);margin:6px 0 14px}
+.title span{color:var(--red)}
+.lead{font-size:17px;color:var(--muted);max-width:600px;margin:0 auto}
+.white{background:#fff}
+.reveal{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}
+.reveal.in{opacity:1;transform:none}
+
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;max-width:520px;margin:30px auto 0}
+.cd{border-radius:18px;padding:16px 4px;color:#fff;box-shadow:0 10px 22px rgba(13,61,122,.2)}
+.cd:nth-child(1){background:var(--blue)} .cd:nth-child(2){background:var(--red)}
+.cd:nth-child(3){background:var(--yellow);color:var(--navy)} .cd:nth-child(4){background:var(--navy)}
+.cd b{display:block;font-family:"Baloo 2";font-weight:800;font-size:clamp(30px,8vw,44px);line-height:1}
+.cd span{font-size:11px;letter-spacing:.12em;text-transform:uppercase}
+
+.cards{display:grid;gap:16px;margin-top:30px}
+@media(min-width:680px){.cards{grid-template-columns:repeat(3,1fr)}}
+.card{background:var(--bg);border-radius:22px;padding:26px 18px;border-top:6px solid var(--blue)}
+.card:nth-child(2){border-color:var(--yellow)} .card:nth-child(3){border-color:var(--red)}
+.card .ico{font-size:36px}
+.card h3{font-family:"Baloo 2";font-size:24px;color:var(--blue-d);margin-top:4px}
+.card p{color:var(--muted);font-size:15px}
+.card strong{color:var(--ink);font-weight:600}
+.actions{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin-top:26px}
+
+.gallery{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:30px}
+.gallery img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:16px;border:4px solid #fff;box-shadow:0 10px 24px rgba(13,61,122,.18);cursor:zoom-in;transition:transform .3s}
+.gallery img:hover{transform:scale(1.03) rotate(-.5deg)}
+.gallery img:first-child,.gallery img:last-child{grid-column:1/-1;aspect-ratio:16/9}
+#lightbox{position:fixed;inset:0;background:rgba(10,37,80,.93);display:none;place-items:center;z-index:60;padding:16px}
+#lightbox.open{display:grid}
+#lightbox img{max-height:90vh;border-radius:12px}
+
+.rsvp{background:linear-gradient(165deg,var(--blue) 0%,var(--blue-d) 70%,var(--navy) 100%);color:#fff}
+.rsvp .title{color:#fff} .rsvp .title span{color:var(--yellow)} .rsvp .kicker{color:var(--yellow)} .rsvp .lead{color:#dbe8fa}
+form{background:#fff;color:var(--ink);border-radius:24px;padding:26px 20px;margin:28px auto 0;max-width:480px;text-align:left;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+label{display:block;font-size:13px;font-weight:600;margin:14px 0 6px;color:var(--blue-d)}
+input,select,textarea{width:100%;font:400 15px Poppins,sans-serif;padding:12px 14px;border:1.5px solid #dbe5f2;border-radius:12px;background:var(--bg);color:var(--ink)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--blue);border-color:transparent}
+.choice{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.choice input{display:none}
+.choice label{margin:0;text-align:center;padding:12px 6px;border-radius:12px;border:1.5px solid #dbe5f2;background:var(--bg);cursor:pointer;font-weight:500;color:var(--ink)}
+.choice input:checked+label{background:var(--blue);color:#fff;border-color:var(--blue)}
+.choice input#no:checked+label{background:var(--red);border-color:var(--red)}
+form .btn{width:100%;margin-top:22px;background:var(--yellow);color:var(--navy)}
+form .btn:disabled{opacity:.6;cursor:wait}
+.note{font-size:12px;color:var(--muted);text-align:center;margin-top:10px}
+#thanks{display:none;background:#fff;color:var(--ink);border-radius:24px;padding:34px 22px;margin:28px auto 0;max-width:480px;box-shadow:0 20px 40px rgba(0,0,0,.25)}
+#thanks .big{font-size:56px}
+#thanks h3{font-family:"Baloo 2";font-size:30px;color:var(--blue-d)}
+
+footer{padding:50px 16px 90px;text-align:center;background:var(--navy);color:#cfe0f7}
+footer img{width:200px;margin:0 auto 14px;background:#fff;border-radius:14px;padding:8px 14px}
+
+#confetti{position:fixed;inset:0;pointer-events:none;z-index:45}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body class="locked">
+
+<div id="intro">
+  <div>
+    <div class="gift">🎁</div>
+    <img src="assets/logo.png" alt="Dsurtiendo">
+    <p>Tienes una invitación especial</p>
+    <button class="btn" id="openBtn">🎉 Abrir invitación</button>
+  </div>
+</div>
+
+<button id="musicBtn" aria-label="Música">♪</button>
+<audio id="song" loop preload="auto" src="assets/cancion.mp3"></audio>
+<canvas id="confetti"></canvas>
+
+<header class="hero">
+  <div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <div class="logo-card"><img src="assets/logo.png" alt="Dsurtiendo"></div>
+  <span class="tag">Integración de fin de año</span>
+  <div class="for">Área Comercial &amp; Proveedores</div>
+  <h1 class="display">¡A celebrar <span>juntos!</span></h1>
+  <div class="year">2026</div>
+  <div class="when">📅 Sábado 5 de diciembre<br>🕓 4:00 p. m.</div>
+</header>
+
+<section>
+  <div class="wrap reveal">
+    <div class="kicker">Área Comercial y Proveedores</div>
+    <h2 class="title display">Gracias por un año <span>increíble</span></h2>
+    <p class="lead">Cada ruta, cada pedido y cada alianza hicieron posible este gran año. Queremos cerrarlo como se merece junto a nuestro equipo comercial y nuestros proveedores aliados: compartiendo, riendo y celebrando. ¡No puedes faltar!</p>
+    <div class="countdown">
+      <div class="cd"><b id="d">0</b><span>Días</span></div>
+      <div class="cd"><b id="h">00</b><span>Horas</span></div>
+      <div class="cd"><b id="m">00</b><span>Min</span></div>
+      <div class="cd"><b id="s">00</b><span>Seg</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="white">
+  <div class="wrap reveal">
+    <div class="kicker">Toma nota</div>
+    <h2 class="title display">Detalles del <span>evento</span></h2>
+    <div class="cards">
+      <div class="card"><div class="ico">📅</div><h3>Fecha</h3><p><strong>Sábado 5 de diciembre</strong><br>de 2026</p></div>
+      <div class="card"><div class="ico">🕓</div><h3>Hora</h3><p><strong>4:00 p. m.</strong><br>¡Llega puntual!</p></div>
+      <div class="card"><div class="ico">📍</div><h3>Lugar</h3><p><strong>Te esperamos aquí</strong><br>Toca “Cómo llegar” para ver la ubicación</p></div>
+    </div>
+    <div class="actions">
+      <a class="btn red" href="https://maps.app.goo.gl/iAaMWHsuZsGoyEEN9" target="_blank" rel="noopener">📍 Cómo llegar</a>
+      <a class="btn yellow" id="calBtn" target="_blank" rel="noopener">📅 Agendar</a>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap reveal">
+    <div class="kicker">Un año de momentos</div>
+    <h2 class="title display">Así vivimos <span>el 2026</span></h2>
+    <div class="gallery">
+      <img src="assets/foto2.jpg" alt="Equipo Dsurtiendo celebrando con camisetas de Colombia">
+      <img src="assets/foto1.jpg" alt="Equipo Dsurtiendo con premios">
+      <img src="assets/foto3.jpg" alt="Cena del equipo">
+      <img src="assets/foto4.jpg" alt="Equipo compartiendo en la noche">
+    </div>
+  </div>
+</section>
+
+<section class="rsvp" id="rsvp">
+  <div class="wrap reveal">
+    <div class="kicker">Confirma tu asistencia</div>
+    <h2 class="title display">¿Contamos <span>contigo?</span></h2>
+    <p class="lead">Llena este formulario para organizar todo. ¡Te esperamos!</p>
+
+    <form id="rsvpForm" novalidate>
+      <label for="name">Nombre completo *</label>
+      <input id="name" name="nombre" required placeholder="Tu nombre y apellido" autocomplete="name">
+
+      <label>Asistes como *</label>
+      <div class="choice">
+        <input type="radio" name="tipo" id="tcom" value="Área Comercial" checked><label for="tcom">💼 Área Comercial</label>
+        <input type="radio" name="tipo" id="tprov" value="Proveedor"><label for="tprov">🤝 Proveedor</label>
+      </div>
+
+      <div id="empresaBox" style="display:none">
+        <label for="empresa">Empresa / Marca que representas *</label>
+        <input id="empresa" name="empresa" placeholder="Nombre de tu empresa">
+      </div>
+
+      <label for="phone">Celular</label>
+      <input id="phone" name="celular" type="tel" inputmode="tel" placeholder="300 000 0000" autocomplete="tel">
+
+      <label>¿Asistirás? *</label>
+      <div class="choice">
+        <input type="radio" name="asiste" id="yes" value="Sí" checked><label for="yes">¡Sí, allá estaré! 🎉</label>
+        <input type="radio" name="asiste" id="no" value="No"><label for="no">No podré ir 😔</label>
+      </div>
+
+      <div id="peopleBox">
+        <label for="personas">¿Cuántas personas van? (incluyéndote) *</label>
+        <select id="personas" name="personas">
+          <option value="1">1 persona (solo yo)</option><option value="2">2 personas</option>
+          <option value="3">3 personas</option><option value="4">4 personas</option><option value="5">5 personas</option>
+        </select>
+      </div>
+
+      <label for="msg">Comentario (opcional)</label>
+      <textarea id="msg" name="comentario" rows="2" placeholder="Algo que debamos saber…"></textarea>
+
+      <button class="btn" type="submit" id="sendBtn">✅ Confirmar asistencia</button>
+      <p class="note" id="formNote">Tu respuesta queda registrada en la lista de asistencia.</p>
+    </form>
+
+    <div id="thanks">
+      <div class="big" id="thanksIco">🎉</div>
+      <h3 id="thanksTitle">¡Gracias!</h3>
+      <p id="thanksText">Tu asistencia quedó registrada.</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <img src="assets/logo.png" alt="Dsurtiendo">
+  <p>Gracias por ser parte de la familia Dsurtiendo 💙💛❤️</p>
+</footer>
+
+<div id="lightbox"><img alt=""></div>
+
+<script>
+/* ========= CONFIGURACIÓN ========= */
+// URL de la aplicación web de Google Apps Script que guarda en la hoja de asistencia
+// (ver LEEME-ASISTENCIA.md). Si se deja vacía, la confirmación se envía por WhatsApp.
+const SHEET_URL = "https://script.google.com/macros/s/AKfycbyFY_kssyJn7AhHe2zv_1hZSeOw2i6SZxalX2-7lwczSigQcfgsuPSaAgxvqlt67fk6tg/exec";
+const WHATSAPP  = "573156321876";
+const EVENT_DATE = new Date("2026-12-05T16:00:00-05:00");
+/* ================================= */
+
+const song=document.getElementById('song'), musicBtn=document.getElementById('musicBtn');
+const setPlaying=p=>{musicBtn.classList.toggle('playing',p);musicBtn.textContent=p?'♪':'🔇';};
+const playMusic=()=>{song.volume=.7;song.play().then(()=>setPlaying(true)).catch(()=>setPlaying(false));};
+musicBtn.onclick=()=>song.paused?playMusic():(song.pause(),setPlaying(false));
+document.getElementById('openBtn').onclick=()=>{
+  document.getElementById('intro').classList.add('hide');document.body.classList.remove('locked');playMusic();confetti(160);
+};
+
+// Cuenta regresiva
+const pad=n=>String(n).padStart(2,'0');
+(function tick(){
+  let t=Math.max(0,EVENT_DATE-Date.now())/1000;
+  const d=Math.floor(t/86400);t%=86400;const h=Math.floor(t/3600);t%=3600;
+  document.getElementById('d').textContent=d;document.getElementById('h').textContent=pad(h);
+  document.getElementById('m').textContent=pad(Math.floor(t/60));document.getElementById('s').textContent=pad(Math.floor(t%60));
+  setTimeout(tick,1000);
+})();
+
+// Calendario
+const cal=new URL('https://calendar.google.com/calendar/render');
+cal.searchParams.set('action','TEMPLATE');cal.searchParams.set('text','Integración de fin de año Dsurtiendo 🎉');
+cal.searchParams.set('dates','20261205T210000Z/20261206T040000Z');
+cal.searchParams.set('details','Ubicación: https://maps.app.goo.gl/iAaMWHsuZsGoyEEN9');
+document.getElementById('calBtn').href=cal.toString();
+
+// Animaciones
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+
+// Galería
+const lb=document.getElementById('lightbox');
+document.querySelectorAll('.gallery img').forEach(i=>i.onclick=()=>{lb.querySelector('img').src=i.src;lb.classList.add('open');});
+lb.onclick=()=>lb.classList.remove('open');
+
+// Confeti con los colores de la marca
+function confetti(n){
+  const c=document.getElementById('confetti'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
+  const cols=['#1466b8','#ffc928','#e3171e','#ffffff','#0a2550'];
+  const ps=Array.from({length:n},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height*.6,w:6+Math.random()*6,h:8+Math.random()*8,
+    vy:2+Math.random()*3,vx:-1+Math.random()*2,r:Math.random()*6,vr:-.1+Math.random()*.2,c:cols[Math.floor(Math.random()*cols.length)]}));
+  let f=0;(function draw(){x.clearRect(0,0,c.width,c.height);
+    ps.forEach(p=>{p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;x.save();x.translate(p.x,p.y);x.rotate(p.r);x.fillStyle=p.c;x.fillRect(-p.w/2,-p.h/2,p.w,p.h);x.restore();});
+    if(++f<420)requestAnimationFrame(draw);else x.clearRect(0,0,c.width,c.height);})();
+}
+
+// Confirmación
+const form=document.getElementById('rsvpForm');
+form.querySelectorAll('input[name=tipo]').forEach(r=>r.onchange=()=>document.getElementById('empresaBox').style.display=form.tipo.value==='Proveedor'?'':'none');
+form.querySelectorAll('input[name=asiste]').forEach(r=>r.onchange=()=>document.getElementById('peopleBox').style.display=form.asiste.value==='Sí'?'':'none');
+if(!SHEET_URL){document.getElementById('sendBtn').textContent='✅ Confirmar por WhatsApp';document.getElementById('formNote').textContent='Se abrirá WhatsApp con tu confirmación lista para enviar.';}
+form.addEventListener('submit',async e=>{
+  e.preventDefault();
+  const name=form.nombre.value.trim();if(!name){form.nombre.focus();return;}
+  const prov=form.tipo.value==='Proveedor';
+  const empresa=form.empresa.value.trim();
+  if(prov&&!empresa){form.empresa.focus();return;}
+  const yes0=form.asiste.value==='Sí';
+  const data={nombre:name,tipo:form.tipo.value,empresa:prov?empresa:'',celular:form.celular.value.trim(),asiste:form.asiste.value,personas:yes0?form.personas.value:'0',comentario:form.comentario.value.trim()};
+  const quien=prov?` (proveedor de ${empresa})`:' (Área Comercial)';
+  const np=data.personas==='1'?'1 persona':data.personas+' personas';
+  const yes=data.asiste==='Sí';
+  if(SHEET_URL){
+    const btn=document.getElementById('sendBtn');btn.disabled=true;btn.textContent='Enviando…';
+    try{
+      await fetch(SHEET_URL,{method:'POST',mode:'no-cors',body:new URLSearchParams(data)});
+      form.style.display='none';const t=document.getElementById('thanks');t.style.display='block';
+      document.getElementById('thanksIco').textContent=yes?'🎉':'💙';
+      document.getElementById('thanksTitle').textContent=yes?`¡Nos vemos, ${name.split(' ')[0]}!`:`Gracias, ${name.split(' ')[0]}`;
+      document.getElementById('thanksText').textContent=yes?`Registramos ${np}. ¡Te esperamos el sábado a las 4:00 p. m.!`:'Registramos tu respuesta. ¡Te vamos a extrañar!';
+      if(yes)confetti(120);
+    }catch(err){btn.disabled=false;btn.textContent='✅ Confirmar asistencia';alert('No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.');}
+  }else{
+    let txt=yes?`¡Hola! Soy *${name}*${quien} y confirmo mi asistencia a la integración de fin de año de Dsurtiendo 🎉 el sábado 5 de diciembre a las 4:00 p. m. Vamos *${np}*.`
+               :`¡Hola! Soy *${name}*${quien}. Lamentablemente no podré asistir a la integración de fin de año.`;
+    if(data.comentario)txt+=`\n\nComentario: ${data.comentario}`;
+    window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(txt)}`,'_blank');
+  }
+});
+</script>
+</body>
+</html>
