@@ -53,6 +53,7 @@ img{max-width:100%;display:block}
 .hero .tag{display:inline-block;background:var(--yellow);color:var(--navy);font-weight:600;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:6px 16px;border-radius:999px}
 .hero h1{font-size:clamp(46px,13vw,92px);margin:14px 0 4px;text-shadow:0 6px 20px rgba(0,0,0,.25)}
 .hero h1 span{color:var(--yellow)}
+.hero .for{margin-top:12px;font-weight:600;font-size:15px;letter-spacing:.08em;text-transform:uppercase;color:#dbe8fa}
 .hero .year{font-family:Pacifico,cursive;font-size:clamp(34px,9vw,56px);color:#fff}
 .hero .when{margin-top:18px;font-size:18px;font-weight:500}
 .lights{position:absolute;top:0;left:0;right:0;height:40px;display:flex;justify-content:space-around}
@@ -141,6 +142,7 @@ footer img{width:200px;margin:0 auto 14px;background:#fff;border-radius:14px;pad
   <div class="lights"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
   <div class="logo-card"><img src="assets/logo.png" alt="Dsurtiendo"></div>
   <span class="tag">Integración de fin de año</span>
+  <div class="for">Área Comercial &amp; Proveedores</div>
   <h1 class="display">¡A celebrar <span>juntos!</span></h1>
   <div class="year">2026</div>
   <div class="when">📅 Sábado 5 de diciembre<br>🕓 4:00 p. m.</div>
@@ -148,9 +150,9 @@ footer img{width:200px;margin:0 auto 14px;background:#fff;border-radius:14px;pad
 
 <section>
   <div class="wrap reveal">
-    <div class="kicker">Familia Dsurtiendo</div>
+    <div class="kicker">Área Comercial y Proveedores</div>
     <h2 class="title display">Gracias por un año <span>increíble</span></h2>
-    <p class="lead">Cada ruta, cada pedido y cada sonrisa hicieron posible este gran año. Queremos cerrarlo como se merece: compartiendo, riendo y celebrando con todo el equipo. ¡No puedes faltar!</p>
+    <p class="lead">Cada ruta, cada pedido y cada alianza hicieron posible este gran año. Queremos cerrarlo como se merece junto a nuestro equipo comercial y nuestros proveedores aliados: compartiendo, riendo y celebrando. ¡No puedes faltar!</p>
     <div class="countdown">
       <div class="cd"><b id="d">0</b><span>Días</span></div>
       <div class="cd"><b id="h">00</b><span>Horas</span></div>
@@ -199,8 +201,16 @@ footer img{width:200px;margin:0 auto 14px;background:#fff;border-radius:14px;pad
       <label for="name">Nombre completo *</label>
       <input id="name" name="nombre" required placeholder="Tu nombre y apellido" autocomplete="name">
 
-      <label for="area">Área / Cargo</label>
-      <input id="area" name="area" placeholder="Ej: Ventas, Bodega, Ruta…">
+      <label>Asistes como *</label>
+      <div class="choice">
+        <input type="radio" name="tipo" id="tcom" value="Área Comercial" checked><label for="tcom">💼 Área Comercial</label>
+        <input type="radio" name="tipo" id="tprov" value="Proveedor"><label for="tprov">🤝 Proveedor</label>
+      </div>
+
+      <div id="empresaBox" style="display:none">
+        <label for="empresa">Empresa / Marca que representas *</label>
+        <input id="empresa" name="empresa" placeholder="Nombre de tu empresa">
+      </div>
 
       <label for="phone">Celular</label>
       <input id="phone" name="celular" type="tel" inputmode="tel" placeholder="300 000 0000" autocomplete="tel">
@@ -209,6 +219,14 @@ footer img{width:200px;margin:0 auto 14px;background:#fff;border-radius:14px;pad
       <div class="choice">
         <input type="radio" name="asiste" id="yes" value="Sí" checked><label for="yes">¡Sí, allá estaré! 🎉</label>
         <input type="radio" name="asiste" id="no" value="No"><label for="no">No podré ir 😔</label>
+      </div>
+
+      <div id="peopleBox">
+        <label for="personas">¿Cuántas personas van? (incluyéndote) *</label>
+        <select id="personas" name="personas">
+          <option value="1">1 persona (solo yo)</option><option value="2">2 personas</option>
+          <option value="3">3 personas</option><option value="4">4 personas</option><option value="5">5 personas</option>
+        </select>
       </div>
 
       <label for="msg">Comentario (opcional)</label>
@@ -289,11 +307,19 @@ function confetti(n){
 
 // Confirmación
 const form=document.getElementById('rsvpForm');
+form.querySelectorAll('input[name=tipo]').forEach(r=>r.onchange=()=>document.getElementById('empresaBox').style.display=form.tipo.value==='Proveedor'?'':'none');
+form.querySelectorAll('input[name=asiste]').forEach(r=>r.onchange=()=>document.getElementById('peopleBox').style.display=form.asiste.value==='Sí'?'':'none');
 if(!SHEET_URL){document.getElementById('sendBtn').textContent='✅ Confirmar por WhatsApp';document.getElementById('formNote').textContent='Se abrirá WhatsApp con tu confirmación lista para enviar.';}
 form.addEventListener('submit',async e=>{
   e.preventDefault();
   const name=form.nombre.value.trim();if(!name){form.nombre.focus();return;}
-  const data={nombre:name,area:form.area.value.trim(),celular:form.celular.value.trim(),asiste:form.asiste.value,comentario:form.comentario.value.trim()};
+  const prov=form.tipo.value==='Proveedor';
+  const empresa=form.empresa.value.trim();
+  if(prov&&!empresa){form.empresa.focus();return;}
+  const yes0=form.asiste.value==='Sí';
+  const data={nombre:name,tipo:form.tipo.value,empresa:prov?empresa:'',celular:form.celular.value.trim(),asiste:form.asiste.value,personas:yes0?form.personas.value:'0',comentario:form.comentario.value.trim()};
+  const quien=prov?` (proveedor de ${empresa})`:' (Área Comercial)';
+  const np=data.personas==='1'?'1 persona':data.personas+' personas';
   const yes=data.asiste==='Sí';
   if(SHEET_URL){
     const btn=document.getElementById('sendBtn');btn.disabled=true;btn.textContent='Enviando…';
@@ -302,12 +328,12 @@ form.addEventListener('submit',async e=>{
       form.style.display='none';const t=document.getElementById('thanks');t.style.display='block';
       document.getElementById('thanksIco').textContent=yes?'🎉':'💙';
       document.getElementById('thanksTitle').textContent=yes?`¡Nos vemos, ${name.split(' ')[0]}!`:`Gracias, ${name.split(' ')[0]}`;
-      document.getElementById('thanksText').textContent=yes?'Tu asistencia quedó registrada. ¡Te esperamos el sábado a las 4:00 p. m.!':'Registramos tu respuesta. ¡Te vamos a extrañar!';
+      document.getElementById('thanksText').textContent=yes?`Registramos ${np}. ¡Te esperamos el sábado a las 4:00 p. m.!`:'Registramos tu respuesta. ¡Te vamos a extrañar!';
       if(yes)confetti(120);
     }catch(err){btn.disabled=false;btn.textContent='✅ Confirmar asistencia';alert('No se pudo enviar. Revisa tu conexión e inténtalo de nuevo.');}
   }else{
-    let txt=yes?`¡Hola! Soy *${name}*${data.area?' ('+data.area+')':''} y confirmo mi asistencia a la integración de fin de año de Dsurtiendo 🎉 el sábado 5 de diciembre a las 4:00 p. m.`
-               :`¡Hola! Soy *${name}*${data.area?' ('+data.area+')':''}. Lamentablemente no podré asistir a la integración de fin de año.`;
+    let txt=yes?`¡Hola! Soy *${name}*${quien} y confirmo mi asistencia a la integración de fin de año de Dsurtiendo 🎉 el sábado 5 de diciembre a las 4:00 p. m. Vamos *${np}*.`
+               :`¡Hola! Soy *${name}*${quien}. Lamentablemente no podré asistir a la integración de fin de año.`;
     if(data.comentario)txt+=`\n\nComentario: ${data.comentario}`;
     window.open(`https://wa.me/${WHATSAPP}?text=${encodeURIComponent(txt)}`,'_blank');
   }

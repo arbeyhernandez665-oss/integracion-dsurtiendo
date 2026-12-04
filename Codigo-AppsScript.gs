@@ -13,11 +13,11 @@ function doPost(e) {
     let sh = ss.getSheetByName(HOJA);
     if (!sh) {
       sh = ss.insertSheet(HOJA);
-      sh.appendRow(['Fecha y hora', 'Nombre completo', 'Área / Cargo', 'Celular', '¿Asiste?', 'Comentario']);
+      sh.appendRow(['Fecha y hora', 'Nombre completo', 'Tipo', 'Empresa (proveedor)', 'Celular', '¿Asiste?', 'N.º personas', 'Comentario']);
     }
     const p = e.parameter;
     const limpiar = v => String(v || '').replace(/^[=+\-@]/, "'$&").slice(0, 300);
-    sh.appendRow([new Date(), limpiar(p.nombre), limpiar(p.area), limpiar(p.celular), limpiar(p.asiste), limpiar(p.comentario)]);
+    sh.appendRow([new Date(), limpiar(p.nombre), limpiar(p.tipo), limpiar(p.empresa), limpiar(p.celular), limpiar(p.asiste), Number(p.personas) || 0, limpiar(p.comentario)]);
     return ContentService.createTextOutput(JSON.stringify({ ok: true })).setMimeType(ContentService.MimeType.JSON);
   } finally {
     lock.releaseLock();
